@@ -368,6 +368,7 @@ def validate_prompt(
     # Validate timestamps & block contents
     active_prec = precision
     prev_end_ms: int | None = None
+    prev_speech_body: str | None = None
     expected_shot = 1
     total_shots = 0
 
@@ -453,6 +454,9 @@ def validate_prompt(
                         }
                         if all_subjs and not SUBJECT_TAG_RE.search(body) and not re.search(r"<Audio\s+\d+>|\b(?:narrator|narrating|voiceover|voice-over|off-screen\s+voice)\b", body, re.I):
                             warnings.append(f"Block [{st}s-{en}s] [SPEECH] has bare speaker ID without subject tag; attribute dialogue to the speaking subject, e.g. '<Subject 2> (S1)'.")
+                        if prev_speech_body and prev_speech_body == body:
+                            warnings.append(f"Block [{st}s-{en}s] [SPEECH] duplicates identical dialogue from previous segment; divide dialogue across segments by timing or omit when silent.")
+                        prev_speech_body = body
                         for d_text in d_matches:
                             if not re.match(r"^\s*\[[a-zA-Z\-]+\]", d_text.strip()):
                                 warnings.append(f"Block [{st}s-{en}s] [SPEECH] <d> tag is missing leading language tag '[Language]', e.g. '<d>[English] ...</d>'.")
