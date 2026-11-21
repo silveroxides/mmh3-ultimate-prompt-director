@@ -352,6 +352,15 @@ def test_stage8_mode_flags_vague_video_ban_and_audio_consistency():
     assert not res_placeholder_d.valid
     assert any("non-spoken placeholder/stage note" in e for e in res_placeholder_d.errors)
 
+    # Negative check for [SPEECH]: (No dialogue) line placeholder
+    no_dialogue_line = VALID_REFERENCE_6_VARIANT_D.replace(
+        "[SPEECH]: <Subject 1> (S1) <d>[English] Boarding closes in thirty seconds. </d>",
+        "[SPEECH]: (No dialogue)",
+    )
+    res_no_dialogue = validate_prompt(no_dialogue_line, mode="reference_6", duration=4.0, require_retention=True)
+    assert not res_no_dialogue.valid
+    assert any("placeholder [SPEECH]" in e for e in res_no_dialogue.errors)
+
     # Negative check for non-verbal sounds inside <d> without spoken dialogue
     nonverbal_d = VALID_REFERENCE_6_VARIANT_D.replace(
         "[SPEECH]: <Subject 1> (S1) <d>[English] Boarding closes in thirty seconds. </d>",
