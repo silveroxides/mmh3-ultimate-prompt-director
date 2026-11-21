@@ -49,6 +49,11 @@ MEDIA_RANGE_RE = re.compile(r"<(Picture|Video|Audio)\s+\d+>\s*(?:-|to|through|â€
 SUBJECT_TAG_RE = re.compile(r"<Subject\s+\d+>")
 BAD_SUBJECT_SUFFIX_RE = re.compile(r"<Subject\s+\d+>(?:'s|â€™s|[a-zA-Z]|-)")
 PRONOUN_BANS_RE = re.compile(r"\b(?:he|she|him|her|his|their|theirs|they|them|both)\b", re.I)
+BARE_SUBJECT_RE = re.compile(r"(?<!<)\bSubject\s+\d+\b|\bthe\s+subjects?\b", re.I)
+NON_VERBAL_D_RE = re.compile(
+    r"^(?:\[[^\]]+\]\s*)?[\(\[]?(?:sighing|sighs?|gasping|gasps?|panting|pants?|heavy\s+breathing|groaning|groans?|moaning|moans?|grunting|grunts?|laughing|laughter|chuckles?|giggling|giggles?|coughing|coughs?|sobbing|sobs?|crying|cries?|screaming|screams?|yawning|yawns?)(?:\s+[a-zA-Z]+)*[\)\]]?\.?$",
+    re.I,
+)
 STORYBOARD_LEAK_RE = re.compile(
     r"\b(?:storyboard(?:\s+sequence|\s+video)?|comic\s+strip|manga\s+page|stitched\s+images?|speech\s+bubbles?|speech\s+balloons?|panel\s+borders?|gutters?)\b",
     re.I,
@@ -408,6 +413,9 @@ def validate_prompt(
                     pm = PRONOUN_BANS_RE.findall(body)
                     if pm:
                         errors.append(f"Block [{st}s-{en}s] [VISUAL] uses banned pronoun/group word(s) {sorted(set(x.lower() for x in pm))} with defined <Subject N> tags.")
+                    bm = BARE_SUBJECT_RE.findall(body)
+                    if bm:
+                        errors.append(f"Block [{st}s-{en}s] [VISUAL] uses bare 'subject' token(s) {sorted(set(x.lower() for x in bm))} without '<Subject N>' tag syntax.")
                 if "SPEECH" not in ch_names and VISUAL_SPEECH_WARN_RE.search(body) and not re.search(r"lips\s+remain\s+closed|silent|without\s+speaking", body, re.I):
                     warnings.append(f"Block [{st}s-{en}s] [VISUAL] describes speaking/singing without a [SPEECH] line.")
                 if strict_word_counts and len(body.split()) < 70:
@@ -430,6 +438,9 @@ def validate_prompt(
                         for m in d_matches
                     ):
                         errors.append(f"Block [{st}s-{en}s] [SPEECH] contains non-spoken placeholder/stage note inside '<d>...</d>'; omit [SPEECH] when silent.")
+                    elif any(NON_VERBAL_D_RE.match(m.strip()) for m in d_matches):
+                        bad_m = next(m.strip() for m in d_matches if NON_VERBAL_D_RE.match(m.strip()))
+                        errors.append(f"Block [{st}s-{en}s] [SPEECH] contains non-verbal action/sound '{bad_m}' inside '<d>...</d>' without spoken dialogue; move to [SOUNDS] or use '<...>' mid-speech tag.")
                     elif not SPEECH_SYNTAX_RE.search(body):
                         errors.append(f"Block [{st}s-{en}s] [SPEECH] missing speaker ID '(Sx)' or '<Audio N>' source.")
                     else:

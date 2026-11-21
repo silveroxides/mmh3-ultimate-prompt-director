@@ -352,6 +352,32 @@ def test_stage8_mode_flags_vague_video_ban_and_audio_consistency():
     assert not res_placeholder_d.valid
     assert any("non-spoken placeholder/stage note" in e for e in res_placeholder_d.errors)
 
+    # Negative check for non-verbal sounds inside <d> without spoken dialogue
+    nonverbal_d = VALID_REFERENCE_6_VARIANT_D.replace(
+        "[SPEECH]: <Subject 1> (S1) <d>[English] Boarding closes in thirty seconds. </d>",
+        "[SPEECH]: <Subject 1> (S1) <d>[English] Sighing breathlessly </d>",
+    )
+    res_nonverbal = validate_prompt(nonverbal_d, mode="reference_6", duration=4.0, require_retention=True)
+    assert not res_nonverbal.valid
+    assert any("non-verbal action/sound" in e for e in res_nonverbal.errors)
+
+    # Positive check for valid mid-dialogue vocal inflection tag
+    valid_mid_inflection = VALID_REFERENCE_6_VARIANT_D.replace(
+        "[SPEECH]: <Subject 1> (S1) <d>[English] Boarding closes in thirty seconds. </d>",
+        "[SPEECH]: <Subject 1> (S1) <d>[English] <sighs> Boarding closes in thirty seconds. </d>",
+    )
+    res_inflection = validate_prompt(valid_mid_inflection, mode="reference_6", duration=4.0, require_retention=True)
+    assert res_inflection.valid, res_inflection.errors
+
+    # Negative check for bare 'subject' token without <Subject N> tag
+    bare_subj_leak = VALID_REFERENCE_6_VARIANT_D.replace(
+        "<Subject 1> turns the shoulders",
+        "Subject 1 turns the shoulders",
+    )
+    res_bare_subj = validate_prompt(bare_subj_leak, mode="reference_6", duration=4.0, require_retention=True)
+    assert not res_bare_subj.valid
+    assert any("bare 'subject' token" in e for e in res_bare_subj.errors)
+
     bare_speaker_prompt = VALID_REFERENCE_6_VARIANT_D.replace(
         "[SPEECH]: <Subject 1> (S1) <d>[English] Boarding closes in thirty seconds. </d>",
         "[SPEECH]: (S1) <d>I can't anymore...</d>",
