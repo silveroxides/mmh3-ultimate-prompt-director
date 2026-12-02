@@ -27,8 +27,8 @@ Use this reference when MiniMax H3 receives **only the prompt text**, either fro
 - **Continuous Cinematic Translation**: Convert ordered panels or stitched frames into real live-action/cinematic continuous motion across `[00.00s-...]`. Use `[Shot 1]` at `00.00s` and introduce `[Shot N]` only on genuine angle/scene cuts.
 - **Mandatory Multi-Channel Extraction**: Never collapse progression segments into visual-only blocks when audio cues exist:
   - `[SPEECH]`: Transcribe speech-bubble text, narration, or sung character vocals verbatim into `[SPEECH]: <Subject N> (Sx) <d>[Language] ... </d>` (mapping each line to the speaking subject, e.g. `<Subject 2> (S1)`; use `voice_desc (Sx)` only if the speaker has no `<Subject N>` alias).
-  - `[SOUNDS]`: Translate physical panel actions and comic SFX lettering into realistic physical/ambient sound descriptions (never quote comic onomatopoeia verbatim unless it is a real spoken word or visible sign).
-  - `[MUSIC]`: Translate emotional/musical cues into concrete instrumentation and tempo.
+  - `[SOUNDS]`: Include only for noticeable in-frame physical impacts, collisions, or comic SFX lettering translated into realistic physical impact sounds (never quote comic onomatopoeia verbatim unless it is a real spoken word or visible sign; continuous ambience belongs in `overall_soundscape:`, and omit `[SOUNDS]` when no acute in-frame sound occurs).
+  - `[MUSIC]`: Include only when music is visibly performed/produced in-frame or directly drives in-frame progression/action; continuous background score belongs exclusively in `non_diegetic_music:`.
 
 ## 5. In-Place Character Replacement (Standalone Mode)
 When the user supplies a scene image or storyboard **and** asks to replace a character while generating standalone text (no video/image passed to H3):

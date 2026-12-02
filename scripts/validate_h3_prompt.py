@@ -486,8 +486,6 @@ def validate_prompt(
         errors.append("Dialogue tags '<d>...</d>' are forbidden inside 'overall_soundscape:'.")
 
     all_music_bodies = [body for blk in blocks for ch_name, body in blk["channels"] if ch_name == "MUSIC"]
-    if music_val and music_val.upper() != "N/A" and not all_music_bodies and not AUDIO_TAG_RE.search(music_val):
-        warnings.append("'non_diegetic_music:' describes music while Timeline: has no [MUSIC] cue.")
 
     # Mode-contract enforcement flags
     if video_editing:
@@ -518,8 +516,6 @@ def validate_prompt(
             errors.append("--audio-mode copy requires 'audio reuse' in summary prefix.")
         if ret_entries.get("<Audio 1>") not in ("fully_copy", "partially_copy"):
             errors.append("--audio-mode copy requires '<Audio 1>: fully_copy' or 'partially_copy' in retention_analysis:.")
-        if not any(b == "<Audio 1>" for b in all_music_bodies):
-            errors.append("--audio-mode copy requires '[MUSIC]: <Audio 1>' in Timeline.")
         if not soundscape_val.startswith("<Audio 1>"):
             errors.append("--audio-mode copy requires 'overall_soundscape:' to begin with '<Audio 1>'.")
         if not music_val.startswith("<Audio 1>"):

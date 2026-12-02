@@ -338,11 +338,16 @@ def test_stage8_mode_flags_vague_video_ban_and_audio_consistency():
     ex3 = validate_prompt(blocks[2], mode="reference_6", duration=4.0, require_retention=True, audio_mode="copy", video_editing=True)
     assert ex3.valid, ex3.errors
 
-    # Negative check for --audio-mode copy missing [MUSIC]: <Audio 1>
-    bad_copy = blocks[2].replace("[MUSIC]: <Audio 1>\n", "")
+    # Verify --audio-mode copy allows omitting Timeline [MUSIC]: <Audio 1> when score is purely non-diegetic
+    non_diegetic_copy = blocks[2].replace("[MUSIC]: <Audio 1>\n", "")
+    res_nd_copy = validate_prompt(non_diegetic_copy, mode="reference_6", audio_mode="copy", video_editing=True)
+    assert res_nd_copy.valid, res_nd_copy.errors
+
+    # Negative check for --audio-mode copy missing <Audio 1> in non_diegetic_music
+    bad_copy = blocks[2].replace("<Audio 1> serves as", "Upbeat music serves as")
     res_bad_copy = validate_prompt(bad_copy, mode="reference_6", audio_mode="copy", video_editing=True)
     assert not res_bad_copy.valid
-    assert any("[MUSIC]: <Audio 1>" in e for e in res_bad_copy.errors)
+    assert any("non_diegetic_music:" in e and "<Audio 1>" in e for e in res_bad_copy.errors)
 
     placeholder_d = VALID_REFERENCE_6_VARIANT_D.replace(
         "[SPEECH]: <Subject 1> (S1) <d>[English] Boarding closes in thirty seconds. </d>",
