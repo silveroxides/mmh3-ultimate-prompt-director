@@ -36,6 +36,7 @@ Route carefully by how the user treats the supplied images/audio:
   - `summary:` starts with `[keyframe completion + reference generation]` (+ audio tag if present).
   - `retention_analysis:` emits **both** `<Picture 1>: fully_preserved - fixed first frame anchor at 00.00s` **and** `<Subject N>: partially_preserved - ... from <Picture 1> and <Picture 2> retained across new motion`.
   - `[Shot 1]` starts directly from `<Picture 1>` at `00.00s`.
+- **Variant E (Weak Reference / Style Override Intent)**: When `<Picture N>` is designated as a weak reference for `<Subject N>` or broad scene guidance under an overriding target visual style: define `<Subject N>` fully in the requested target visual style vocabulary (weakly referenced from `<Picture N>`), keep `[reference generation]` in `summary:`, and track `<Subject N>: weak_reference - character concept and silhouette from <Picture N> adapted into requested visual style without preserving source rendering medium or textures` (or `<Picture N>: weak_reference - ...` for standalone scene atmosphere).
 
 ### In-Place Character Replacement (Scene Image / Storyboard)
 When the user wants to replace a character seen in a scene image or storyboard (and MiniMax H3 is not editing a source `<Video N>`):
@@ -47,6 +48,7 @@ When the user wants to replace a character seen in a scene image or storyboard (
 ## 3. Storyboard / Comic Sheet / Guide Video
 - **Strict `<Video N>` Rule**: Only write `<Video N>` when a video is provided AND the user names `<Video N>`. Never write `source video`, `guide video`, `original video`, `reference video`, `input video`, `story guide`, `the guide`, `in the guide`, `shown in the guide`, or `mimicking` anywhere in `subject_definitions:`, `summary:`, `retention_analysis:`, or `Timeline:`.
 - **Full Subject Descriptions**: Describe each `<Subject N>` in full head-to-toe detail in `subject_definitions:` and on first appearance in `Timeline:`.
+- **Initial Baseline for Transforming Subjects**: Define transforming characters by their initial static baseline appearance in `subject_definitions:`; describe all metamorphosis, transformations, and state changes chronologically in `Timeline:`, never in `subject_definitions:`.
 - **Zero Graphic-Strip Leakage**: Never write `storyboard`, `panels`, `comic strip`, `stitched images`, `progression images`, `speech bubbles`, `borders`, `gutters`, `halftone`, or `sfx lettering`.
 - **Chronological Cinematic Flow**: Group ordered panels or frames into cohesive multi-second motion blocks (never uniform single-frame micro-slices; `70+` words `[VISUAL]`). Keep one unbroken `[Shot 1]` if there are no camera cuts.
 - **Channel Extraction**: Transcribe bubble dialogue or sung character vocals into `[SPEECH]`; never place non-diegetic song lyrics into `[SPEECH]`. Translate panel actions/onomatopoeia into realistic `[SOUNDS]` (no music/drums in `[SOUNDS]`).

@@ -20,9 +20,9 @@ Transform static ideas or frames into continuous live action:
 - **Concrete Contact & Direct Anatomy**: State exact interacting body parts and surfaces (`fingers grip the steel rail`, `boots splash ankle-deep puddles`), exact directions, and physical responses.
 - **Explicit / Adult / Intense Content**: When present in source inputs or requested by the user, describe nudity, exposed anatomy, violent impacts, and sexual acts directly and mechanically using plain exact terms (`breasts`, `nipples`, `penis`, `pussy`, `clitoris`, `labia`, `buttocks`, `testicles`, `anus`) and specific action verbs (`thrusting`, `licking`, `stroking`, `squeezing`). Never dilute with euphemisms (`lower body`, `private parts`, `intimate scene`, `physical interaction`) or displace genital contact onto `torso`/`lap`/`body`.
 
-## 4. Style, Lighting & Camera Inference
-- **Governing Style Authority**: Apply any user-requested visual style, medium, or era across the entire target video; otherwise preserve the supplied image/video medium naturally. Never mix photographic lens jargon into non-photographic 2D/painterly art unless requested, and never invent physical camera hardware unless visible or asked for.
-- **Where Style Lives**: Establish global visual style, color grade, and film/lens feel in `summary:` and the opening `[Shot 1]`, not redundantly in every later `[VISUAL]` line. Inside later blocks, mention lighting or color only when it dynamically changes (e.g., neon flicker, shadow sweep, door opening).
+## 4. Visual Style Integration Contract
+- **Requested Style Integration**: When the user request specifies a visual style or style descriptors, fully incorporate those requested style descriptors across `subject_definitions:` (modifying visible anatomy, textures, materials, line work, lighting highlights, and coloration to match that style concept) and at subject anchoring points across `Timeline:` instead of using superficial labels like `"in the style of"`. Never shortcut or compress requested style descriptors into vague labels.
+- **Relaxed Baseline (No Style Requested)**: When no visual style is requested by the user, take a relaxed approach and preserve natural visual evidence supported by input media without forced stylization.
 - **Pacing Across Duration**: Vary intensity across blocks, building escalation, peak impact, or quiet breathing room rather than maxing every channel in every interval.
 
 ## 5. Audio Expansion From Visuals
