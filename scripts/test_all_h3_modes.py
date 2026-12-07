@@ -60,12 +60,12 @@ Soft acoustic guitar fingerpicking plays gently beneath the mountain stream."""
     p_story_t2va = """integrated_multimodal_description:
 Timeline:
 [00.00s-04.00s]:
-[VISUAL]: [Shot 1] Tracking Shot sweeps sideways along a sunlit wooden rooftop in crisp hand painted anime style as a silver haired swordfighter in a crimson haori sprints across clay tiles, left and right sandals kicking loose moss downward while distant wind chimes sway above green pine ridges and morning light catches steel scabbard edges.
+[VISUAL]: [Shot 1] Tracking sideways along a sunlit wooden rooftop in crisp hand painted anime style as a silver haired swordfighter in a crimson haori sprints across clay tiles, left and right sandals kicking loose moss downward while distant wind chimes sway above green pine ridges and morning light catches steel scabbard edges.
 [SPEECH]: (S1) <d>[English] Move! </d>
 [SOUNDS]: Crisp sandal slaps across clay roof tiles and rushing morning wind.
 [MUSIC]: Fast taiko percussion and shamisen plucks drive forward momentum.
 [04.00s-08.00s]:
-[VISUAL]: Arc Shot swings upward as the swordfighter plants the right foot against a mossy stone parapet and vaults cleanly across the courtyard gap, crimson haori billowing wide against pale clouds before both sandals drop squarely onto damp flagstones with bent knees absorbing impact.
+[VISUAL]: Arc Left upward as the swordfighter plants the right foot against a mossy stone parapet and vaults cleanly across the courtyard gap, crimson haori billowing wide against pale clouds before both sandals drop squarely onto damp flagstones with bent knees absorbing impact.
 [SOUNDS]: Stone scrape under sandals, billowing cloth snap, and heavy flagstone landing thud.
 [MUSIC]: Taiko drums crest during the leap then drop to a held bamboo flute note.
 overall_soundscape:
@@ -143,7 +143,7 @@ retention_analysis:
 detailed_description:
 Timeline:
 [00.00s-04.00s]:
-[VISUAL]: [Shot 1] Tracking Shot arcs steadily around <Subject 1> seated on an overturned crate as the left and right hands of <Subject 1> drive wooden drumsticks rapidly across plastic buckets while denim fringe bounces and warm brick light glints off spinning stick tips.
+[VISUAL]: [Shot 1] Arc Right steadily around <Subject 1> seated on an overturned crate as the left and right hands of <Subject 1> drive wooden drumsticks rapidly across plastic buckets while denim fringe bounces and warm brick light glints off spinning stick tips.
 [SOUNDS]: Crisp plastic bucket rim clicks and rapid snare-like drum rolls matching stick impacts.
 [MUSIC]: <Audio 1>
 overall_soundscape:
@@ -190,10 +190,10 @@ retention_analysis:
 detailed_description:
 Timeline:
 [00.000s-02.500s]:
-[VISUAL]: [Shot 1] Tracking Shot glides behind <Subject 1> starting from <Picture 1> as <Subject 1> pedals hard down loose gravel, tires kicking fine dust outward while the neon windbreaker ripples in headwind toward the banked hairpin.
+[VISUAL]: [Shot 1] Tracking behind <Subject 1> starting from <Picture 1> as <Subject 1> pedals hard down loose gravel, tires kicking fine dust outward while the neon windbreaker ripples in headwind toward the banked hairpin.
 [SOUNDS]: Crushing gravel beneath knobby tires, freehub ratcheting clicks, and rushing wind.
 [02.500s-05.167s]:
-[VISUAL]: Tracking Shot leans smoothly through the <Picture 2> apex as <Subject 1> shifts hips inward, braking briefly before accelerating into cool pine shade at the trail bend.
+[VISUAL]: Tracking smoothly through the <Picture 2> apex as <Subject 1> shifts hips inward, braking briefly before accelerating into cool pine shade at the trail bend.
 [SOUNDS]: Brief disc brake hiss, sliding gravel spray, and brisk wind rush through pine needles.
 overall_soundscape:
 Continuous gravel tire crunch, freehub clicks, brief disc brake hiss, and pine forest wind track the descent.
@@ -226,7 +226,7 @@ retention_analysis:
 detailed_description:
 Timeline:
 [00.00s-04.00s]:
-[VISUAL]: [Shot 1] Dolly Shot pulls backward steadily ahead of <Subject 1> and <Subject 2> walking side by side across pale stone paving as <Subject 1> turns toward <Subject 2> with raised right hand while the charcoal trench coat of <Subject 2> sways evenly in cool morning breeze.
+[VISUAL]: [Shot 1] Dolly Out steadily ahead of <Subject 1> and <Subject 2> walking side by side across pale stone paving as <Subject 1> turns toward <Subject 2> with raised right hand while the charcoal trench coat of <Subject 2> sways evenly in cool morning breeze.
 [SPEECH]: <Subject 1> (S1) <d>[English] Check the north entrance first. </d>
 [SOUNDS]: Crisp leather shoe steps on stone paving and light plaza fountain spray.
 [MUSIC]: <Audio 1>

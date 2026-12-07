@@ -48,6 +48,7 @@ MEDIA_TAG_RE = re.compile(r"<(?:Picture|Video|Audio)\s+\d+>")
 MEDIA_RANGE_RE = re.compile(r"<(Picture|Video|Audio)\s+\d+>\s*(?:-|to|through|–|—)\s*<\1\s+\d+>", re.I)
 SUBJECT_TAG_RE = re.compile(r"<Subject\s+\d+>")
 BAD_SUBJECT_SUFFIX_RE = re.compile(r"<Subject\s+\d+>(?:'s|’s|[a-zA-Z]|-)")
+PAREN_SUBJECT_RE = re.compile(r"\(\s*<Subject\s+\d+>\s*\)")
 PRONOUN_BANS_RE = re.compile(r"\b(?:he|she|him|her|his|their|theirs|they|them|both)\b", re.I)
 BARE_SUBJECT_RE = re.compile(r"(?<!<)\bSubject\s+\d+\b|\bthe\s+subjects?\b", re.I)
 NON_VERBAL_D_RE = re.compile(
@@ -236,6 +237,8 @@ def validate_prompt(
         errors.append("Storyboard/comic-convention terminology leaked into prompt output.")
     if BAD_SUBJECT_SUFFIX_RE.search(text):
         errors.append("Forbidden suffix or possessive attached directly to '<Subject N>' (e.g. `<Subject 1>'s`).")
+    if PAREN_SUBJECT_RE.search(text):
+        errors.append("Forbidden parentheses around '<Subject N>' (write bare '<Subject 1>', never '(<Subject 1>)').")
     if "—" in text or "–" in text:
         errors.append("Em-dashes (—) and en-dashes (–) are forbidden in prompt prose.")
     vague_vid = VAGUE_VIDEO_RE.findall(text)

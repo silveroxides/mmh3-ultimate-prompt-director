@@ -11,7 +11,7 @@ Every example below satisfies `scripts/validate_h3_prompt.py`.
 integrated_multimodal_description:
 Timeline:
 [00.00s-03.20s]:
-[VISUAL]: [Shot 1] Wide tracking shot glides forward down a rain slick neon alley in gritty live action cinema as a courier in a soaked dark coat sprints over wet asphalt, spraying ankle deep puddles beneath warm storefront light while cyan reflections streak across dark concrete and steam vents curl upward past corrugated shutters.
+[VISUAL]: [Shot 1] Wide tracking forward down a rain slick neon alley in gritty live action cinema as a courier in a soaked dark coat sprints over wet asphalt, spraying ankle deep puddles beneath warm storefront light while cyan reflections streak across dark concrete and steam vents curl upward past corrugated shutters.
 [SPEECH]: (S1) <d>[English] Keep moving, they sealed the lower gate! </d>
 [SOUNDS]: Rapid wet footsteps splashing across puddles, distant thunder rumble, and steady rainfall hiss.
 [MUSIC]: Low pulsing analog synthesizer bassline swells quietly beneath the rain.
@@ -76,7 +76,7 @@ retention_analysis:
 detailed_description:
 Timeline:
 [00.00s-04.00s]:
-[VISUAL]: [Shot 1] Tracking Shot circles clockwise as <Subject 1> executes sharp footwork across the scuffed dance floor, the silver bomber jacket catching sweeping magenta beams while <Subject 2> leans toward the booth microphone behind <Subject 1> and points upward with one raised hand.
+[VISUAL]: [Shot 1] Arc Right around <Subject 1> as <Subject 1> executes sharp footwork across the scuffed dance floor, the silver bomber jacket catching sweeping magenta beams while <Subject 2> leans toward the booth microphone behind <Subject 1> and points upward with one raised hand.
 [SPEECH]: <Subject 2> (S1) <d>[English] Hands up for the drop! </d>
 [SOUNDS]: Sneaker soles pivoting across wood flooring and muffled crowd cheers beneath the booth.
 [MUSIC]: <Audio 1>
@@ -105,7 +105,7 @@ retention_analysis:
 detailed_description:
 Timeline:
 [00.00s-02.60s]:
-[VISUAL]: [Shot 1] Tracking Shot continues directly from the forward lean at the end of <Video 1> as <Subject 1> drives wet boots across cracked concrete, leaping cleanly onto a rusted stairwell landing while rain streaks past warm doorway light and the soaked coat hem whips backward.
+[VISUAL]: [Shot 1] Tracking alongside <Subject 1> continues directly from the forward lean at the end of <Video 1> as <Subject 1> drives wet boots across cracked concrete, leaping cleanly onto a rusted stairwell landing while rain streaks past warm doorway light and the soaked coat hem whips backward.
 [SOUNDS]: Heavy splashing boot impacts on concrete, metallic rail grab, and steady driving rainfall hiss.
 [MUSIC]: Pounding industrial snare and low distorted synthesizer bass build steadily behind the sprint.
 [02.60s-05.00s]:

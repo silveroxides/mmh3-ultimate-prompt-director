@@ -258,7 +258,7 @@ retention_analysis:
 detailed_description:
 Timeline:
 [00.00s-04.00s]:
-[VISUAL]: [Shot 1] Dolly Shot glides past steamed glass as <Subject 1> steps up to the wooden counter with gloved hands tucked into the wool coat while <Subject 2> turns from the brass espresso machine.
+[VISUAL]: [Shot 1] Dolly In past steamed glass as <Subject 1> steps up to the wooden counter with gloved hands tucked into the wool coat while <Subject 2> turns from the brass espresso machine.
 [SPEECH]: <Subject 1> (S1) <d>[English] Two dark roasts when you have a moment. </d>
 [SOUNDS]: Door chime rings softly above porcelain cup clinks and espresso steam hiss.
 overall_soundscape:

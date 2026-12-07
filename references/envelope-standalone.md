@@ -13,13 +13,13 @@ Use this reference when MiniMax H3 receives **only the prompt text**, either fro
 
 ## 2. Hard Standalone Boundary
 - **Zero Media Identifiers or Video Mentions**: Never emit `<Picture N>`, `<Video N>`, `<Audio N>`, `retention_analysis:`, `[reference generation]`, `[keyframe completion]`, or phrases referencing unseen media (`"the supplied image"`, `"first frame image"`, `"the storyboard"`, `source video`, `guide video`, `original video`, `reference video`, `input video`, `story guide`, `the guide`, `in the guide`, `shown in the guide`, `mimicking`).
-- **Opening Scene Setup Anchor (40+ Words)**: Start the prompt in the opening segment `[Shot 1]` with a description establishing scene constants using at least 40 words, explicitly setting up where everything is located, the initial position of every subject, the pose they are in, body part placement, environment, and lighting before motion develops.
-- **40-Word Subject Introductions & Continuous Anchoring**: Define each subject completely using at least 40 words when introducing them into `subject_definitions:` or `Timeline:`. In EVERY segment of the timeline, ALWAYS anchor visuals of `<Subject N>` by citing at least one specific concrete trait or physical feature connected to `<Subject N>` (clothing, anatomical features, appendages, paws, claws, fur, facial features, coloration) to prevent visual drift without image access.
-- **Full Subject Descriptions**: Describe every visual fact (head-to-toe traits, setting, spatial layout, camera angle, lighting, colors) in `subject_definitions:` (5-field) and describe each subject in full on first appearance in `Timeline:` so MiniMax H3 needs no image or video access. Never use the bare word `subject` without the `<Subject N>` tag syntax; write `<Subject 1> and <Subject 2>`, never `both`.
+- **Opening Scene Setup Anchor**: Start the prompt in the opening segment `[Shot 1]` with a rich description establishing scene constants, explicitly setting up where everything is located, the initial position of every subject, the pose they are in, body part placement, environment, and lighting before motion develops.
+- **Subject Introductions & Continuous Anchoring**: Define each subject completely in `subject_definitions:` (or opening `Timeline:`). In EVERY segment of the timeline, ALWAYS anchor visuals of `<Subject N>` by citing at least one specific concrete trait or physical feature connected to `<Subject N>` (clothing, anatomical features, appendages, paws, claws, fur, facial features, coloration) to prevent visual drift without image access.
+- **Bare Subject Tags**: Describe every visual fact (head-to-toe traits, setting, spatial layout, viewing angle, lighting, colors) in `subject_definitions:` (5-field) and cite bare `<Subject N>` directly in `Timeline:` without wrapping `<Subject N>` in parentheses. Never use the bare word `subject` without the `<Subject N>` tag syntax; write `<Subject 1> and <Subject 2>`, never `both`.
 
 ## 3. Single Scene Image as Text-Only Seed
 - Treat the image strictly as the opening visual state at `00.00s` (`[Shot 1]`).
-- Open `[Shot 1]` with `1–2` concise sentences establishing the governing visual style/medium if using 4-field format, then `3–5` rich sentences (`70+` words minimum) depicting the opening scene and immediate forward physical motion.
+- Open `[Shot 1]` with concise English prose establishing the governing visual style/medium if using 4-field format, then rich multi-sentence visual prose depicting the opening scene and immediate forward physical motion.
 - Never mention a camera cut unless the requested story deliberately cuts later.
 
 ## 4. Storyboard / Comic Strip / Sequential Guide as Text-Only Prompt
@@ -28,7 +28,7 @@ Use this reference when MiniMax H3 receives **only the prompt text**, either fro
 - **Mandatory Multi-Channel Extraction**: Never collapse progression segments into visual-only blocks when audio cues exist:
   - `[SPEECH]`: Transcribe speech-bubble text, narration, or sung character vocals verbatim into `[SPEECH]: <Subject N> (Sx) <d>[Language] ... </d>` (mapping each line to the speaking subject, e.g. `<Subject 2> (S1)`; use `voice_desc (Sx)` only if the speaker has no `<Subject N>` alias).
   - `[SOUNDS]`: Include only for noticeable in-frame physical impacts, collisions, or comic SFX lettering translated into realistic physical impact sounds (never quote comic onomatopoeia verbatim unless it is a real spoken word or visible sign; continuous ambience belongs in `overall_soundscape:`, and omit `[SOUNDS]` when no acute in-frame sound occurs).
-  - `[MUSIC]`: Include only when music is visibly performed/produced in-frame or directly drives in-frame progression/action; continuous background score belongs exclusively in `non_diegetic_music:`.
+  - `[MUSIC]`: Include in every segment where music, a song, or soundtrack is audible or requested to provide active temporal music cues; never rely solely on `non_diegetic_music:` at the end of the prompt. Omit `[MUSIC]` only when no music plays.
 
 ## 5. In-Place Character Replacement (Standalone Mode)
 When the user supplies a scene image or storyboard **and** asks to replace a character while generating standalone text (no video/image passed to H3):

@@ -2,7 +2,7 @@
 name: mmh3-ultimate-prompt-director
 description: Create, expand, repair, or explain MiniMax H3 video-audio prompts from minimal user goals and optional images, storyboards, video, or audio. Use when a user asks to write a MiniMax H3 video prompt, turn an idea or media into an H3 timeline, fix an H3 prompt, or asks how MiniMax H3 prompting, dialogue, sound, keyframes, or reference roles work. Do not use for static image generation or unrelated video models.
 metadata:
-  version: 0.1.13
+  version: 0.1.14
 ---
 
 # MMH3 Ultimate Prompt Director
@@ -60,4 +60,4 @@ Pass `--require-retention`, `--forbid-retention`, `--require-keyframe-tag`, `--f
   - If you inferred defaults (e.g., duration or style), add a 1-line note below the prompt so the user knows what to tweak.
   - If media inputs are used, add a short **Media Wiring** checklist below the prompt mapping `<Picture N>`, `<Video N>`, and `<Audio N>` in plain English (or remind standalone users not to attach seed images).
 - **Q&A requests**: Give a direct, jargon-free answer grounded in the matching reference.
-- **Fallback if Python unavailable**: Manually audit field order, timestamp contiguity (`prev_end == next_start`), `[Shot 1]` start, channel order (`[VISUAL]` -> `[SPEECH]` -> `[SOUNDS]` -> `[MUSIC]`), `<Subject N>` spacing, zero pronouns in `summary:` and `[VISUAL]`, strict `<Video N>` gating (no `guide`/`mimicking` prose), full `<Subject N>` on first appearance, non-replaced `<Video N>` subject provenance (`referenced from <Video N>`), post-`<Video N>` environment/lighting persistence across every later `[VISUAL]` segment, and standalone media-tag isolation.
+- **Fallback if Python unavailable**: Manually audit field order, timestamp contiguity (`prev_end == next_start`), `[Shot 1]` start, channel order (`[VISUAL]` -> `[SPEECH]` -> `[SOUNDS]` -> `[MUSIC]`), active per-segment `[MUSIC]` when music/songs play, no `'camera'`/`'shot'` wording in continuous non-cut `[VISUAL]` segments, bare `<Subject N>` spacing (never wrapped in parentheses), zero pronouns in `summary:` and `[VISUAL]`, strict `<Video N>` gating (no `guide`/`mimicking` prose), non-replaced `<Video N>` subject provenance (`referenced from <Video N>`), post-`<Video N>` environment/lighting persistence across every later `[VISUAL]` segment, and standalone media-tag isolation.

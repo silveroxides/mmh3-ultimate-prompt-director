@@ -7,18 +7,18 @@ Use this guide whenever the user provides a brief, incomplete, or high-level pro
 - **Static Definitions Only (`subject_definitions:`)**: Define every recurring person, animal, prop, or environment with concrete visible traits: species/type, evidence-based apparent gender/physical traits (do not assume gender from social norms), facial features, hair/fur (base color, countershading, localized/tail markings, glow), anatomy, full head-to-toe clothing/accessories, carried items, and continuity-critical details.
 - **No Cross-Dependencies or Timeline Motion**: Never define one `<Subject N>` using another subject's name or relative position, and never narrate plot events or timeline motion inside `subject_definitions:`. Keep each `<Subject N>` to one distinct entity. Do not describe placement as behind another subject/object unless visually obscured.
 
-## 2. Density & Word-Count Targets
+## 2. Density & Prose Richness
 Match richness to the user's request (`Overarching Principle`: keep concise if the user explicitly requests simplicity/brevity; dialogue-dense clips prioritize accurate spoken timing). By default for rich cinematic generation (especially `any2va` scene/storyboard and multi-reference prompts):
-- **`summary:`**: `3 to 5` full English sentences, **50+ words**. Cover completed premise, main subjects, narrative arc, and governing visual style, medium, era, and subject presentation without retelling timestamp-by-timestamp beats.
-- **`detailed_description:`**: `350 to 500` words across the full timeline (scaling naturally with duration and scene complexity).
-- **Per-Segment `[VISUAL]`**: `3 to 5` concrete sentences per block (**70+ words minimum, 75–120 words target**).
+- **`summary:`**: Multiple full English sentences covering the completed premise, main subjects, narrative arc, and governing visual style, medium, era, and subject presentation without retelling timestamp-by-timestamp beats.
+- **`detailed_description:`**: Rich chronological prose scaling naturally with duration and scene complexity.
+- **Per-Segment `[VISUAL]`**: Rich multi-sentence concrete visual prose per block (never a single terse sentence).
 
 ## 3. Kinetic Physics & Motion Expansion (Principles 1–3)
 Transform static ideas or frames into continuous live action:
 - **Start-to-End Trajectories**: In every block, state where each subject stands/faces, how limbs, torso, head, and hands travel from start to end of that interval, and how weight shifts.
 - **Secondary & Environmental Motion**: Specify how clothing, hair, water, dust, smoke, foliage, shadows, and reflections react to movement and wind/gravity.
 - **Concrete Contact & Direct Anatomy**: State exact interacting body parts and surfaces (`fingers grip the steel rail`, `boots splash ankle-deep puddles`), exact directions, and physical responses.
-- **Explicit / Adult / Intense Content**: When present in source inputs or requested by the user, describe nudity, exposed anatomy, violent impacts, and sexual acts directly and mechanically using plain exact terms (`breasts`, `nipples`, `penis`, `pussy`, `clitoris`, `labia`, `buttocks`, `testicles`, `anus`) and specific action verbs (`thrusting`, `licking`, `stroking`, `squeezing`). Never dilute with euphemisms (`lower body`, `private parts`, `intimate scene`, `physical interaction`) or displace genital contact onto `torso`/`lap`/`body`.
+- **Explicit / Adult / Intense Content**: When present in source inputs or requested by the user, describe nudity, exposed anatomy, violent impacts, and sexual acts directly and mechanically using plain exact terms (`breasts`, `nipples`, `penis`, `pussy`, `clitoris`, `labia`, `buttocks`, `testicles`, `anus`) and specific action verbs (`thrusting`, `licking`, `stroking`, `squeezing`). Never dilute with euphemisms (`lower body`, `private parts`, `intimate`, `interaction`, `interacting`, `intimate scene`, `physical interaction`, or any vague umbrella placeholder that fails to describe what is happening in detail) or displace genital contact onto `torso`/`lap`/`body`.
 
 ## 4. Visual Style Integration Contract
 - **Requested Style Integration**: When the user request specifies a visual style or style descriptors, fully incorporate those requested style descriptors across `subject_definitions:` (modifying visible anatomy, textures, materials, line work, lighting highlights, and coloration to match that style concept) and at subject anchoring points across `Timeline:` instead of using superficial labels like `"in the style of"`. Never shortcut or compress requested style descriptors into vague labels.
